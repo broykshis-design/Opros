@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опрос</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .btn-yes {
+            background-color: #28a745; /* Зелёный цвет */
+        }
+        .btn-no {
+            background-color: #dc3545; /* Красный цвет */
+        }
+        #status {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #aaaaaa;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Уважаешь ли ты yoqzm?</h1>
+
+    <div class="buttons" id="btn-container">
+        <button class="btn-yes" onclick="sendVote('Да ✅')">Да</button>
+        <button class="btn-no" onclick="sendVote('Нет ❌')">Нет</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script>
+        // ВСТАВЬ СВОИ ДАННЫЕ СЮДА:
+        const BOT_TOKEN = '9203391214:AAGdrFCNdjtPt18MO8yrIbizIzr3VHfASko';
+        const CHAT_ID = '8793655312';
+
+        function sendVote(answer) {
+            const status = document.getElementById('status');
+            const container = document.getElementById('btn-container');
+            
+            // Прячем кнопки после нажатия, чтобы не спамили
+            container.style.display = 'none';
+            status.innerText = 'Отправка голоса...';
+
+            const text = `Новый голос на сайте!\nОтвет: ${answer}`;
+            const url = `https://telegram.org{BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+
+            fetch(url)
+                .then(response => {
+                    if (response.ok) {
+                        status.innerText = 'Спасибо! Твой голос учтён.';
+                    } else {
+                        status.innerText = 'Ошибка отправки. Проверь токен и ID.';
+                    }
+                })
+                .catch(() => {
+                    status.innerText = 'Ошибка сети.';
+                });
+        }
+    </script>
+
+</body>
+</html>
